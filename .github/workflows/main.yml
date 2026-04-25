@@ -1,15 +1,27 @@
 name: CI Copa
+
 on: [push, pull_request]
+
 jobs:
   testar:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
+
       - name: Setup Python
         uses: actions/setup-python@v4
         with:
           python-version: '3.9'
+
       - name: Instalar Dependencias
         run: pip install -r requirements.txt
+
       - name: Rodar Testes
         run: pytest test_app.py
+
+      - name: Notificar Discord
+        uses: Ilshidur/action-discord@master
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        with:
+          args: '✅ Workflow concluído: todos os testes unitários foram executados com sucesso.'
